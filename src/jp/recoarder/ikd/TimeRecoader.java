@@ -65,6 +65,7 @@ public class TimeRecoader {
 			ProcessingMenu.startAnimation(1500, "研究開始処理中…", true);
 			AttendanceLogger.logStart();
 			System.gc();
+			AttendanceReader.invalidateAllCache();
 
 			Delayer(new DelayListener() {
 				public void invoke() {
@@ -77,6 +78,7 @@ public class TimeRecoader {
 			ProcessingMenu.startAnimation(1500, "研究終了処理中…", !sisRainToday);
 			AttendanceLogger.logEnd();
 			System.gc();
+			AttendanceReader.invalidateAllCache();
 
 			Delayer(new DelayListener() {
 				public void invoke() {
